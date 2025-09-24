@@ -14,18 +14,34 @@ addTodo.addEventListener("click", ()=>{
     displayTodoList();
 })
 
+function handleToggle(index){
+
+}
+
 function displayTodoList(){
     
     todos.map((todo, index)=>{
         let taskName = document.createElement("h3");
         let toggleButton = document.createElement("button");
         let taskdiv = document.createElement("div");
+        let toggled = false
         taskdiv.id="taskDiv"
         taskName.textContent = todo;
         toggleButton.textContent ="TOGGLE";
         toggleButton.className = "toggle";
         taskdiv.append(taskName, toggleButton); 
         todoList.append(taskdiv);
+
+        toggleButton.addEventListener("click", ()=>{
+            if(toggled){
+                toggled = !toggled;
+                taskdiv.style.backgroundColor="lightgreen"
+            }
+            else{
+                toggled = !toggled
+                taskdiv.style.backgroundColor=""
+            }
+        })
     })
 }
 
